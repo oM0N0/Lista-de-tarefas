@@ -1,0 +1,22 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { TarefaFormComponent } from './tarefa-form.component';
+
+describe('TarefaFormComponent', () => {
+  let component: TarefaFormComponent;
+  let fixture: ComponentFixture<TarefaFormComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [TarefaFormComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(TarefaFormComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

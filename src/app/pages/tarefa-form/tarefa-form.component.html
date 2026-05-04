@@ -1,0 +1,37 @@
+<h2>{{ modoEdicao ? 'Editar Tarefa' : 'Nova Tarefa' }}</h2>
+
+<form (ngSubmit)="salvar()">
+
+  <label>Título:</label><br>
+  <input type="text" [(ngModel)]="tarefa.titulo" name="titulo" required />
+  <br><br>
+
+  <label>Descrição:</label><br>
+  <textarea [(ngModel)]="tarefa.descricao" name="descricao"></textarea>
+  <br><br>
+
+  <label>Categoria:</label><br>
+  <select [(ngModel)]="tarefa.categoria" name="categoria">
+    <option value="">Selecione</option>
+    <option *ngFor="let c of categorias" [value]="c">
+      {{ c }}
+    </option>
+  </select>
+  <br><br>
+
+  <label>Prioridade:</label><br>
+  <select [(ngModel)]="tarefa.prioridade" name="prioridade">
+    <option value="">Selecione</option>
+    <option *ngFor="let p of prioridades" [value]="p">
+      {{ p }}
+    </option>
+  </select>
+  <br><br>
+
+  <button type="submit">
+    {{ modoEdicao ? 'Atualizar' : 'Salvar' }}
+  </button>
+
+  <button type="button" routerLink="/tarefas">Cancelar</button>
+
+</form>

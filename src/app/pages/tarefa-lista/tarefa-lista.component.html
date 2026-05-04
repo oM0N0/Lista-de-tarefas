@@ -1,0 +1,73 @@
+<h1>Lista de Tarefas</h1>
+
+
+<button routerLink="/tarefa/nova">Nova Tarefa</button>
+
+<hr>
+
+
+<div>
+
+  <input
+    type="text"
+    placeholder="Buscar..."
+    [(ngModel)]="busca"
+  />
+
+  <select [(ngModel)]="filtroCategoria">
+    <option value="">Todas categorias</option>
+    <option *ngFor="let c of categorias" [value]="c">
+      {{ c }}
+    </option>
+  </select>
+
+  <select [(ngModel)]="filtroPrioridade">
+    <option value="">Todas prioridades</option>
+    <option *ngFor="let p of prioridades" [value]="p">
+      {{ p }}
+    </option>
+  </select>
+
+  <select [(ngModel)]="filtroStatus">
+    <option value="">Todos</option>
+    <option value="pendente">Pendentes</option>
+    <option value="concluida">Concluídas</option>
+  </select>
+
+</div>
+
+<hr>
+
+
+<div *ngFor="let tarefa of tarefasFiltradas()">
+
+  <h3>{{ tarefa.titulo }}</h3>
+  <p>{{ tarefa.descricao }}</p>
+
+  <p><strong>Categoria:</strong> {{ tarefa.categoria }}</p>
+  <p><strong>Prioridade:</strong> {{ tarefa.prioridade }}</p>
+
+
+  <label>
+    <input
+      type="checkbox"
+      [(ngModel)]="tarefa.concluida"
+      (change)="toggleConclusao(tarefa)"
+    />
+    Concluída
+  </label>
+
+  <br><br>
+
+
+  <button [routerLink]="['/tarefa/editar', tarefa.id]">
+    Editar
+  </button>
+
+  <button (click)="excluir(tarefa.id)">
+    Excluir
+  </button>
+
+  <hr>
+
+</div>
